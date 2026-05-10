@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+<!-- prettier-ignore -->
+
+{% block hero %}
+
+<!-- prettier-ignore -->
+
+{% include 'includes/hero.html' %}
+
+{% endblock %}
+
+{% block content %}
+
+<section class="py-16">
+  <h1 class="text-2xl mb-4">Accueil</h1>
+
+  {% include 'includes/card_empty.html' with info="Section vide" %}
+</section>
+{% endblock %}

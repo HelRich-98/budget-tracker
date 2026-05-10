@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@editorjs/editorjs": "^2.31.0",
+    "apexcharts": "^5.3.6",
+    "flyonui": "^2.4.1",
+    "lodash": "^4.17.21",
+    "notyf": "^3.10.0",
+    "raty-js": "^4.3.0"
+  },
+  "devDependencies": {
+    "@iconify/json": "^2.2.424",
+    "@iconify/tailwind4": "^1.2.0"
+  }
+}
