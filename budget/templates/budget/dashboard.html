@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="flex">
+        <h1 class="text-2xl font-bold mb-4">{{ account.name }}</h1>
+        <a href="{% url 'budget:account_list' %}" class="btn btn-sm btn-secondary ml-auto flex items-center gap-1">
+             Changer de compte
+            <span class="icon-[ri--exchange-line]"></span>
+        </a>
+    </div>
+    
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="stats">
+  <div class="stat">
+    <div class="stat-title">Solde</div>
+    <div class="stat-value">{{ account.balance|floatformat:2 }} F CFA</div>
+    <div class="stat-desc">18% more than last month</div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-title">Revenus</div>
+    <div class="stat-value">{{ account.get_income_total|floatformat:2 }} F CFA</div>
+    <div class="stat-desc">18% more than last month</div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-title">Dépenses</div>
+    <div class="stat-value">{{ account.get_expense_total|floatformat:2 }} F CFA</div>
+    <div class="stat-desc">18% more than last month</div>
+  </div>
+</div>
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="text-xl font-bold mb-4">Transactions récentes</h2>
+    <div class="overflow-x-auto">
+        {% include "includes/transaction_table.html" %}
+      </div>
+</div>
+{% endblock content %}

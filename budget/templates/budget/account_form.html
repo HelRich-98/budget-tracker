@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Nouveau compte{% endblock title %}
+
+{% block content %}
+<div class="bg-base-100 w-2/3 rounded-lg shadow-base-300/20 shadow-sm mx-auto">
+    <h5 class="bg-base-300/10 rounded-t-lg p-4 text-xl font-bold">Nouveau Compte</h5>
+    <div class="w-full p-4">
+        <form action="" method="post" class="grid gap-y-4">
+            {% csrf_token %}
+            <div>
+                <label for="id_name" class="label-text">Nom du Compte</label>
+                {{ form.name }}
+            </div>
+            <div>
+                <label for="id_balance" class="label-text">Solde Initial</label>
+                {{ form.balance }}
+            </div>
+            <div>
+                <label for="id_note" class="label-text">Note</label>
+                {{ form.note }}
+            </div>
+            <div>
+                {{ form.active }}
+                <label for="id_active" class="label-text">Activer le compte</label>
+            </div>
+            
+            <div class="mt-4">
+                <button type="submit" name="submitButton" class="btn btn-primary">Valider</button>
+            </div>
+        </form>
+    </div>
+    
+    
+</div>
+{% endblock content %}

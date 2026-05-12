@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions{% endblock title %}
+
+{% block content %}
+<div class="container">
+    <h1 class="text-2xl mb-4">Liste des transactions</h1>
+    {% if transaction_list %}
+    <div class="overflow-x-auto">
+        {% include "includes/transaction_table.html" %}
+      </div>
+    {% else %}
+    <div>Aucune transaction</div>
+    {% endif %}
+</div>
+{% endblock content %}
