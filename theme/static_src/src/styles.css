@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @plugin "flyonui";
 @import "flyonui/variants.css";
+@import "flyonui/src/vendor/datatables.css";
 @source "./node_modules/flyonui/flyonui.js"; 
 @plugin "@iconify/tailwind4";
 

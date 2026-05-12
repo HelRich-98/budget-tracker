@@ -10,6 +10,7 @@ dependencies = [
     "django-allauth[socialaccount]>=65.16.1",
     "django-crispy-forms>=2.6",
     "django-tailwind>=4.4.2",
+    "djlint>=1.36.4",
     "pillow>=12.2.0",
     "python-decouple>=3.8",
 ]

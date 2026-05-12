@@ -5,17 +5,4 @@
     </p>
   </aside>
 
-  {% load flatpages %}
-
-  <nav
-    class="text-base-content grid-flow-col gap-4 md:place-self-center md:justify-self-end"
-  >
-    {% get_flatpages as flatpages %}
-
-    <!-- prettier-ignore -->
-
-    {% for page in flatpages %}
-    <a href="{{ page.url }}">{{ page.title }}</a>
-    {% endfor %}
-  </nav>
 </footer>

@@ -4,7 +4,7 @@
       class="link text-base-content link-neutral text-xl font-bold no-underline"
       href="#"
     >
-      FlyonUI
+      {{ site_name }}
     </a>
   </div>
   <div class="navbar-end flex items-center gap-4">
@@ -103,7 +103,11 @@
 <div class="bg-base-100 flex w-full items-center">
   <ul class="menu menu-horizontal gap-2 text-base">
     <li><a href="{% url 'index' %}">Home</a></li>
-    <li><a href="{% url 'photos:album_list' %}">Albums</a></li>
-    <li><a href="{% url 'photos:photo_list' %}">Photos</a></li>
+    <li><a href="{% url 'budget:dashboard' %}">Dashboard</a></li>
+    <li><a href="{% url 'budget:account_list' %}">Comptes</a></li>
+    <li><a href="{% url 'budget:transaction_list' %}">Historique</a></li>
+    <li><a href="{% url 'budget:account_new' %}">Ajouter un compte</a></li>
+    <li><a href="{% url 'budget:transaction_new' %}">Ajouter une transaction</a></li>
+    <li><a href="/admin/" target="_blank">Admin</a></li>
   </ul>
 </div>
