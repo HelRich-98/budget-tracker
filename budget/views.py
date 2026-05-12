@@ -10,7 +10,7 @@ def select_active_account(request):
     if request.method == "POST":
         account_id = request.POST.get("account_id")
         try:
-            account = Account.objects.get(id=account_id)
+            account = Account.objects.get(id=account_id, user=request.user)
             Account.objects.update(active=False)  # Désactive tous les comptes
             account.active = True  # Active le compte sélectionné
             account.save()
@@ -24,7 +24,10 @@ class DashboardView(SingleObjectMixin, generic.ListView):
     template_name = 'budget/dashboard.html'
     
     def get(self, request, *args, **kwargs):
-        active_account = Account.objects.filter(active=True).first()
+        active_account = Account.objects.filter(
+            active=True, 
+            user=request.user
+        ).first()
         if not active_account:
             return redirect("budget:account_new")
         self.object = active_account
@@ -50,7 +53,7 @@ class AccountCreateView(generic.CreateView):
     success_url = reverse_lazy("budget:dashboard")
 
     def form_valid(self, form):
-        Account.objects.update(active=False)
+        Account.objects.filter(user=self.request.user).update(active=False)
         form.instance.user = self.request.user
         form.instance.active = True
         return super().form_valid(form)
