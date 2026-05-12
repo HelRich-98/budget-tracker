@@ -3,10 +3,13 @@
     "@editorjs/editorjs": "^2.31.0",
     "apexcharts": "^5.3.6",
     "datatables.net": "^2.3.8",
+    "datatables.net-buttons": "^3.2.6",
     "flyonui": "^2.4.1",
     "jquery": "^4.0.0",
+    "jszip": "^3.10.1",
     "lodash": "^4.17.21",
     "notyf": "^3.10.0",
+    "pdfmake": "^0.3.8",
     "raty-js": "^4.3.0"
   },
   "devDependencies": {
