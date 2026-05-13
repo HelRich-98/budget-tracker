@@ -1,20 +1,217 @@
-<div>
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-        <th scope="col">Amount</th>
-        <th scope="col">Date</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for transaction in page_obj %}
-      <tr>
-        <td>{{ transaction.get_type_display }}</td>
-        <td>{{ transaction.amount }}</td>
-        <td>{{ transaction.date }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+<div
+  id="users-dashboard"
+  class="bg-base-100 --prevent-on-load-init shadow-base-300/10 rounded-box col-span-12 flex h-fit flex-col shadow-md xl:col-span-8"
+  data-datatable='{
+            "pageLength": 5,
+            "pagingOptions": {
+              "pageBtnClasses": "btn btn-soft btn-square"
+            },
+            "selecting": true,
+            "rowSelectingOptions": {
+              "selectAllSelector": "#select-all-users",
+              "individualSelector": ".select-single-user"
+            },
+            "language": {
+                "zeroRecords": "<div class=\"py-10 px-5 flex flex-col justify-center items-center text-center\"><span class=\"icon-[tabler--search] shrink-0 size-6 text-base-content\"></span><div class=\"max-w-sm mx-auto\"><p class=\"mt-2 text-sm text-base-content/80\">No search results</p></div></div>"
+              }
+          }'
+>
+  <div class="border-base-content/25 border-b p-6">
+    <h2 class="text-base-content text-xl font-semibold">{{ title }}</h2>
+  </div>
+  <div class="overflow-x-auto">
+    <div class="inline-block min-w-full align-middle">
+      <div class="overflow-hidden">
+        <table class="datatables-users table min-w-full">
+          <thead class="bg-base-200 text-base">
+            <tr>
+              <th scope="col" class="--exclude-from-ordering w-3.5">
+                <div class="flex h-5 items-center">
+                  <input
+                    id="select-all-users"
+                    type="checkbox"
+                    class="checkbox checkbox-sm"
+                  />
+                  <label for="select-all-users" class="sr-only">Checkbox</label>
+                </div>
+              </th>
+              <th scope="col" class="group w-fit">
+                <div class="flex items-center justify-between">
+                  MONTANT
+                  <span
+                    class="icon-[tabler--chevron-up] datatable-ordering-asc:block hidden"
+                  ></span>
+                  <span
+                    class="icon-[tabler--chevron-down] datatable-ordering-desc:block hidden"
+                  ></span>
+                </div>
+              </th>
+              <th scope="col" class="group w-fit ps-0">
+                <div
+                  class="border-base-content/20 flex items-center justify-between border-s-2 ps-5"
+                >
+                  TYPE
+                  <span
+                    class="icon-[tabler--chevron-up] datatable-ordering-asc:block hidden"
+                  ></span>
+                  <span
+                    class="icon-[tabler--chevron-down] datatable-ordering-desc:block hidden"
+                  ></span>
+                </div>
+              </th>
+              <th scope="col" class="group w-fit ps-0">
+                <div
+                  class="border-base-content/20 flex items-center justify-between border-s-2 ps-5"
+                >
+                  DATE
+                  <span
+                    class="icon-[tabler--chevron-up] datatable-ordering-asc:block hidden"
+                  ></span>
+                  <span
+                    class="icon-[tabler--chevron-down] datatable-ordering-desc:block hidden"
+                  ></span>
+                </div>
+              </th>
+              <th scope="col" class="group w-fit ps-0">
+                <div
+                  class="border-base-content/20 flex items-center justify-between border-s-2 ps-5"
+                >
+                  COMPTE
+                  <span
+                    class="icon-[tabler--chevron-up] datatable-ordering-asc:block hidden"
+                  ></span>
+                  <span
+                    class="icon-[tabler--chevron-down] datatable-ordering-desc:block hidden"
+                  ></span>
+                </div>
+              </th>
+              <th scope="col" class="--exclude-from-ordering ps-0">
+                <span class="border-base-content/20 border-s-2 ps-4"
+                  >Actions</span
+                >
+              </th>
+            </tr>
+          </thead>
+          <tbody class="text-base">
+            {% for transaction in page_obj %}
+            <tr>
+              <td class="w-3.5">
+                <div class="flex h-5 items-center">
+                  <input
+                    id="table-filter-1"
+                    type="checkbox"
+                    class="checkbox checkbox-sm select-single-user"
+                    data-datatable-row-selecting-individual=""
+                  />
+                  <label for="table-filter-1" class="sr-only">Checkbox</label>
+                </div>
+              </td>
+              <td>
+                <div class="flex items-center gap-4">
+                  <div>
+                    <div class="text-base-content font-medium">
+                      {{ transaction.amount }}
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="flex items-center gap-4">
+                  <span class="badge badge-soft badge-{{ transaction.color }}">
+                    {{ transaction.get_type_display }}</span
+                  >
+                </div>
+              </td>
+              <td>{{ transaction.date|date:"DATE_FORMAT" }}</td>
+              <td>
+                <span class="badge badge-soft badge-warning"
+                  >{{ transaction.account.name }}</span
+                >
+              </td>
+              <td>
+                <div class="flex items-center">
+                  <button
+                    class="delete-record btn btn-circle btn-text"
+                    aria-label="Action button"
+                  >
+                    <span class="icon-[tabler--trash] size-5"></span>
+                  </button>
+                  <button
+                    class="btn btn-circle btn-text"
+                    aria-label="Action button"
+                  >
+                    <span class="icon-[tabler--eye] size-5"></span>
+                  </button>
+                  <div class="dropdown relative inline-flex">
+                    <button
+                      type="button"
+                      class="dropdown-toggle btn btn-circle btn-text"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-label="Dropdown"
+                    >
+                      <span class="icon-[tabler--dots-vertical] size-5"></span>
+                    </button>
+                    <ul
+                      class="dropdown-menu dropdown-open:opacity-100 hidden w-auto p-1"
+                      role="menu"
+                      aria-orientation="vertical"
+                    >
+                      <li>
+                        <a
+                          class="dropdown-item cursor-pointer px-2 py-1.5 text-sm"
+                          href="#"
+                          >Edit</a
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div
+    class="border-base-content/25 flex items-center justify-between gap-3 border-t px-6 py-3 max-md:flex-col max-md:justify-center"
+  >
+    <div class="text-base-content/50" data-datatable-info="">
+      Showing
+      <span data-datatable-info-from="1"></span>
+      to
+      <span data-datatable-info-to="30"></span>
+      of
+      <span data-datatable-info-length="50"></span>
+      entries
+    </div>
+    <div class="flex hidden items-center space-x-1" data-datatable-paging="">
+      <button
+        type="button"
+        class="btn btn-soft btn-square"
+        data-datatable-paging-prev=""
+      >
+        <span
+          class="icon-[tabler--chevrons-left] size-5.5 rtl:rotate-180"
+        ></span>
+        <span class="sr-only">Previous</span>
+      </button>
+      <div
+        class="[&>.active]:text-bg-soft-primary flex items-center space-x-1"
+        data-datatable-paging-pages=""
+      ></div>
+      <button
+        type="button"
+        class="btn btn-soft btn-square"
+        data-datatable-paging-next=""
+      >
+        <span class="sr-only">Next</span>
+        <span
+          class="icon-[tabler--chevrons-right] size-5.5 rtl:rotate-180"
+        ></span>
+      </button>
+    </div>
+  </div>
 </div>

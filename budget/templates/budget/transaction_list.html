@@ -1,16 +1,16 @@
 {% extends "base.html" %}
-
+<!-- prettier-ignore -->
 {% block title %}Transactions{% endblock title %}
-
+<!-- prettier-ignore -->
 {% block content %}
 <div class="container">
-    <h1 class="text-2xl mb-4">Liste des transactions</h1>
-    {% if transaction_list %}
-    <div class="overflow-x-auto">
-        {% include "includes/transaction_table.html" %}
-      </div>
-    {% else %}
-    <div>Aucune transaction</div>
-    {% endif %}
+  {% if transaction_list %}
+  <div class="overflow-x-auto">
+    <!-- prettier-ignore -->
+    {% include "includes/transaction_table.html" with title="Liste des transactions" %}
+  </div>
+  {% else %}
+  <div>Aucune transaction</div>
+  {% endif %}
 </div>
 {% endblock content %}

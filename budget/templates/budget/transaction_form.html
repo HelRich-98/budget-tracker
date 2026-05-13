@@ -1,33 +1,45 @@
 {% extends "base.html" %}
-
+<!-- prettier-ignore -->
 {% block title %}Nouvelle transaction{% endblock title %}
-
+<!-- prettier-ignore -->
 {% block content %}
-<div class="container">
-    <h1 class="text-2xl mb-4">Nouvelle transaction</h1>
-    <form method="post">
-        {% csrf_token %}
-        <div class="mb-4">
-            <label for="{{ form.amount.id_for_label }}" class="block text-gray-700 text-sm font-bold mb-2">
-                Montant
-            </label>
-            {{ form.amount }}
-        </div>
-        <div class="mb-4">
-            <label for="{{ form.type.id_for_label }}" class="block text-gray-700 text-sm font-bold mb-2">
-                Type
-            </label>
-            {{ form.type }}
-        </div>
-        <div class="mb-4">
-            <label for="{{ form.description.id_for_label }}" class="block text-gray-700 text-sm font-bold mb-2">
-                Description
-            </label>
-            {{ form.description }}
-        </div>
-        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-            Enregistrer
-        </button>
-    </form>
+<div class="container w-2/3 mx-auto">
+  <h1 class="text-2xl mb-4 border-b">Nouvelle transaction</h1>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-4">
+      <label
+        for="{{ form.amount.id_for_label }}"
+        class="block text-gray-700 text-sm font-bold mb-2"
+      >
+        Montant
+      </label>
+      {{ form.amount }}
+    </div>
+    <div class="mb-4">
+      <label
+        for="{{ form.type.id_for_label }}"
+        class="block text-gray-700 text-sm font-bold mb-2"
+      >
+        Type
+      </label>
+      {{ form.type }}
+    </div>
+    <div class="mb-4">
+      <label
+        for="{{ form.description.id_for_label }}"
+        class="block text-gray-700 text-sm font-bold mb-2"
+      >
+        Description
+      </label>
+      {{ form.description }}
+    </div>
+    <button
+      type="submit"
+      class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+    >
+      Enregistrer
+    </button>
+  </form>
 </div>
 {% endblock content %}

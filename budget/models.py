@@ -50,11 +50,11 @@ class Transaction(models.Model):
     def make(self):
         if self.type == 'income':
             self.account.balance += self.amount
-            self.color = "#4ade80"  # Green for income
+            self.color = "success"  # Green for income
             self.icon = "fa-solid fa-arrow-up"  # Up arrow for income
         elif self.type == 'expense':
             self.account.balance -= self.amount
-            self.color = "#f87171"  # Red for expense
+            self.color = "error"  # Red for expense
             self.icon = "fa-solid fa-arrow-down"  # Down arrow for expense
         self.account.save()
 
