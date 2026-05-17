@@ -1,0 +1,28 @@
+{% load static tailwind_tags %}
+
+<!-- prettier-ignore -->
+
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>{% block title %}{% endblock title %} - {{ site_name }}</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    {% tailwind_css %}
+  </head>
+
+  <body>
+    <div
+      class="flex h-auto min-h-screen items-center justify-center overflow-x-hidden bg-[url('../../img/illustrations/auth-background-2.png')] bg-cover bg-center bg-no-repeat py-10"
+    >
+      {% block content %}{% endblock content %}
+    </div>
+
+    <script src="{% static 'js/flyonui.js' %}"></script>
+
+    {% block extra_script %} {% endblock %}
+  </body>
+</html>
