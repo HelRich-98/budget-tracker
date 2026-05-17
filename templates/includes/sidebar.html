@@ -1,12 +1,90 @@
-{% extends 'base.html' %}
+{% load static %}
 
-<!-- prettier-ignore -->
-
-{% block title %}{% endblock %}
-
-{% block content %}
-<section class="">
-	<h1>Sub page</h1>
-</section>
-
-{% endblock %}
+<aside
+  id="layout-toggle"
+  class="overlay overlay-open:translate-x-0 drawer drawer-start inset-y-0 start-0 hidden h-full [--auto-close:lg] sm:w-75 lg:z-50 lg:block lg:translate-x-0 lg:shadow-none"
+  aria-label="Sidebar"
+  tabindex="-1"
+>
+  <div class="drawer-body border-base-content/20 h-full border-e p-0">
+    <div class="flex h-full max-h-full flex-col">
+      <button
+        type="button"
+        class="btn btn-text btn-circle btn-sm absolute end-3 top-3 lg:hidden"
+        aria-label="Close"
+        data-overlay="#layout-toggle"
+      >
+        <span class="icon-[tabler--x] size-5"></span>
+      </button>
+      <div
+        class="text-base-content border-base-content/20 flex flex-col items-center gap-4 border-b px-4 py-6"
+      >
+        <div class="avatar">
+          <div class="size-17 rounded-full">
+            <span class="icon-[tabler--user] size-16"></span>
+          </div>
+        </div>
+        <div class="text-center">
+          <h3 class="text-base-content text-lg font-semibold">
+            {% firstof user.get_full_name user.username %}
+          </h3>
+          <p class="text-base-content/80">
+            {% firstof user.email 'Votre email' %}
+          </p>
+        </div>
+        <div class="flex gap-3">
+          <a href="#" class="link size-4.5" aria-label="Facebook Link">
+            <span class="icon-[tabler--brand-facebook] size-4.5"></span>
+          </a>
+          <a href="#" class="link size-4.5" aria-label="Instagram Link">
+            <span class="icon-[tabler--brand-instagram] size-4.5"></span>
+          </a>
+          <a href="#" class="link size-4.5" aria-label="X Link">
+            <span class="icon-[tabler--brand-twitter] size-4.5"></span>
+          </a>
+          <a href="#" class="link size-4.5" aria-label="Github Link">
+            <span class="icon-[tabler--brand-github] size-4.5"></span>
+          </a>
+        </div>
+      </div>
+      <div class="h-full overflow-y-auto">
+        <ul class="menu menu-sm gap-1 px-4">
+          <!-- Dashboard -->
+          <li class="mt-2.5">
+            <a href="{% url 'budget:dashboard' %}" class="px-2">
+              <span class="icon-[tabler--dashboard] size-4.5"></span>
+              <span class="grow">Dashboard</span>
+            </a>
+          </li>
+          <!-- Content accounts -->
+          <li>
+            <a href="{% url 'budget:account_list' %}" class="px-2">
+              <span class="icon-[tabler--file-invoice] size-4.5"></span>
+              Comptes
+            </a>
+          </li>
+          <!-- Historique transactions -->
+          <li>
+            <a href="{% url 'budget:transaction_list' %}" class="px-2">
+              <span class="icon-[tabler--users] size-4.5"></span>
+              Historiques de transactions
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="mt-auto flex gap-3 p-4">
+        <img
+          src="{% static 'medias/logos/budget-tracker-2.jpeg' %}"
+          alt="logo"
+          width="32"
+          height="32"
+        />
+        <div>
+          <span class="text-base-content block text-xl font-bold"
+            >{{ site_name }}</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>

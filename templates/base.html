@@ -14,18 +14,20 @@
     {% tailwind_css %}
   </head>
 
-  <body
-    class="relative bg-gray-200 text-base-content min-h-screen flex flex-col"
-  >
-    {% include 'includes/navbar.html' %}
+  <body>
+    <div class="bg-base-200 flex min-h-screen flex-col">
+      {% include 'includes/navbar.html' %}
 
-    <main>
-      <div class="px-4 md:px-0 container mx-auto my-7">
-        {% block content %}{% endblock %}
+      <div class="flex grow flex-col lg:ps-75">
+        {% include "includes/sidebar.html" %}
+
+        <main class="mx-auto w-full max-w-7xl flex-1 space-y-6 p-6">
+          {% block content %}{% endblock %}
+        </main>
+
+        {% include 'includes/footer.html' %}
       </div>
-    </main>
-
-    {% include 'includes/footer.html' %}
+    </div>
 
     <script src="{% static 'js/jquery.js' %}"></script>
     <script src="{% static 'js/dataTables.js' %}"></script>

@@ -6,11 +6,6 @@
             "pagingOptions": {
               "pageBtnClasses": "btn btn-soft btn-square"
             },
-            "selecting": true,
-            "rowSelectingOptions": {
-              "selectAllSelector": "#select-all-users",
-              "individualSelector": ".select-single-user"
-            },
             "language": {
                 "zeroRecords": "<div class=\"py-10 px-5 flex flex-col justify-center items-center text-center\"><span class=\"icon-[tabler--search] shrink-0 size-6 text-base-content\"></span><div class=\"max-w-sm mx-auto\"><p class=\"mt-2 text-sm text-base-content/80\">No search results</p></div></div>"
               }
@@ -25,18 +20,13 @@
         <table class="datatables-users table min-w-full">
           <thead class="bg-base-200 text-base">
             <tr>
-              <th scope="col" class="--exclude-from-ordering w-3.5">
-                <div class="flex h-5 items-center">
-                  <input
-                    id="select-all-users"
-                    type="checkbox"
-                    class="checkbox checkbox-sm"
-                  />
-                  <label for="select-all-users" class="sr-only">Checkbox</label>
-                </div>
+              <th scope="col" class="flex items-center justify-between w-3.5">
+                <div class="flex h-5 items-center">ID</div>
               </th>
-              <th scope="col" class="group w-fit">
-                <div class="flex items-center justify-between">
+              <th scope="col" class="group w-fit ps-0">
+                <div
+                  class="border-base-content/20 flex items-center justify-between border-s-2 ps-5"
+                >
                   MONTANT
                   <span
                     class="icon-[tabler--chevron-up] datatable-ordering-asc:block hidden"
@@ -96,15 +86,7 @@
             {% for transaction in page_obj %}
             <tr>
               <td class="w-3.5">
-                <div class="flex h-5 items-center">
-                  <input
-                    id="table-filter-1"
-                    type="checkbox"
-                    class="checkbox checkbox-sm select-single-user"
-                    data-datatable-row-selecting-individual=""
-                  />
-                  <label for="table-filter-1" class="sr-only">Checkbox</label>
-                </div>
+                <div class="flex h-5 items-center">{{ transaction.id }}</div>
               </td>
               <td>
                 <div class="flex items-center gap-4">
@@ -185,7 +167,7 @@
       <span data-datatable-info-to="30"></span>
       of
       <span data-datatable-info-length="50"></span>
-      entries
+      transactions
     </div>
     <div class="flex hidden items-center space-x-1" data-datatable-paging="">
       <button

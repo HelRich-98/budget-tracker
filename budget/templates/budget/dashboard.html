@@ -1,42 +1,161 @@
-{% extends "base.html" %} {% block content %}
-<div class="container">
-  <div class="flex border-b mb-5">
-    <h1 class="text-2xl font-bold">Compte actuel: {{ account.name }}</h1>
-    <a
-      href="{% url 'budget:account_list' %}"
-      class="btn btn-sm btn-secondary ml-auto flex items-center gap-1"
-    >
-      Changer de compte
-      <span class="icon-[ri--exchange-line]"></span>
-    </a>
-  </div>
+{% extends "base.html" %}
+<!-- prettier-ignore -->
+{% block content %}
+<div class="card shadow-base-300/10 shadow-md xl:col-span-2">
+  <div class="card-body gap-6">
+    <div class="flex w-full items-start gap-6 max-md:flex-col">
+      <div class="flex grow flex-col gap-7.5 max-md:w-full">
+        <h2 class="card-title text-xl">Compte actif</h2>
 
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-title">Solde</div>
-        <div class="stat-value">{{ account.balance|floatformat:2 }} F CFA</div>
-        <div class="stat-desc">Solde actuel</div>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-title">Revenus</div>
-        <div class="stat-value">
-          {{ account.get_income_total|floatformat:2 }} F CFA
+        <!-- Company Info -->
+        <div class="flex items-center gap-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="49"
+            viewBox="0 0 48 49"
+            fill="none"
+          >
+            <g clip-path="url(#clip0_17222_216976)">
+              <mask
+                id="mask0_17222_216976"
+                style="mask-type: luminance"
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="48"
+                height="49"
+              >
+                <path
+                  d="M36 0.5H12C5.37258 0.5 0 5.87258 0 12.5V36.5C0 43.1274 5.37258 48.5 12 48.5H36C42.6274 48.5 48 43.1274 48 36.5V12.5C48 5.87258 42.6274 0.5 36 0.5Z"
+                  fill="white"
+                />
+              </mask>
+              <g mask="url(#mask0_17222_216976)">
+                <path
+                  d="M36 0.5H12C5.37258 0.5 0 5.87258 0 12.5V36.5C0 43.1274 5.37258 48.5 12 48.5H36C42.6274 48.5 48 43.1274 48 36.5V12.5C48 5.87258 42.6274 0.5 36 0.5Z"
+                  fill="url(#paint0_linear_17222_216976)"
+                />
+                <path
+                  d="M23.0687 28.5625C23.4559 28.072 24.1937 28.0526 24.6058 28.5224L29.6155 34.2334C30.1819 34.8796 29.723 35.8924 28.8636 35.8925H19.346C18.5105 35.8925 18.0431 34.9282 18.5609 34.2724L23.0687 28.5625ZM23.0941 12.039C23.4922 11.5421 24.2474 11.5386 24.6497 12.0322L39.3939 30.124C39.9262 30.7773 39.4612 31.7558 38.6185 31.7558H34.3128C34.0114 31.7558 33.7263 31.6198 33.5364 31.3857L24.6644 20.4511C24.2577 19.9499 23.49 19.9595 23.096 20.4707L15.0247 30.9482C14.8355 31.1939 14.5428 31.3377 14.2327 31.3379H9.71319C8.87436 31.3378 8.40841 30.3675 8.93292 29.7129L23.0941 12.039Z"
+                  fill="url(#paint1_linear_17222_216976)"
+                />
+              </g>
+              <path
+                d="M36.0002 1.49945H12.0002C5.92511 1.49945 1.00024 6.42432 1.00024 12.4995V36.4995C1.00024 42.5746 5.92511 47.4995 12.0002 47.4995H36.0002C42.0754 47.4995 47.0002 42.5746 47.0002 36.4995V12.4995C47.0002 6.42432 42.0754 1.49945 36.0002 1.49945Z"
+                stroke="url(#paint2_linear_17222_216976)"
+                stroke-width="2"
+              />
+            </g>
+            <defs>
+              <linearGradient
+                id="paint0_linear_17222_216976"
+                x1="42.75"
+                y1="4.25"
+                x2="6"
+                y2="46.25"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="var(--color-primary)" />
+                <stop
+                  offset="1"
+                  stop-color="color-mix(in oklab, var(--color-primary) 80%, #000)"
+                />
+              </linearGradient>
+              <linearGradient
+                id="paint1_linear_17222_216976"
+                x1="24.1659"
+                y1="11.6641"
+                x2="24.1659"
+                y2="35.8925"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="white" />
+                <stop offset="1" stop-color="white" stop-opacity="0.6" />
+              </linearGradient>
+              <linearGradient
+                id="paint2_linear_17222_216976"
+                x1="24.0002"
+                y1="0.49945"
+                x2="24.0002"
+                y2="48.4995"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="white" stop-opacity="0.28" />
+                <stop offset="1" stop-color="white" stop-opacity="0.04" />
+              </linearGradient>
+              <clipPath id="clip0_17222_216976">
+                <rect
+                  width="48"
+                  height="48"
+                  fill="white"
+                  transform="translate(0 0.5)"
+                />
+              </clipPath>
+            </defs>
+          </svg>
+          <div>
+            <h3 class="text-base-content text-xl font-medium">
+              {{ account.name }}
+            </h3>
+            <p class="text-base-content/80">Description du compte ici</p>
+          </div>
         </div>
-        <div class="stat-desc">Revenus totaux</div>
-      </div>
-    </div>
 
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-title">Dépenses</div>
-        <div class="stat-value">
-          {{ account.get_expense_total|floatformat:2 }} F CFA
+        <!-- Company Info -->
+        <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-3">
+          <div
+            class="border-base-content/20 rounded-box flex gap-4 border px-4 py-3"
+          >
+            <div class="avatar avatar-placeholder">
+              <div class="bg-warning/20 text-warning rounded-field size-11.5">
+                <span class="icon-[tabler--trending-up] size-6"></span>
+              </div>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-base-content/50 text-sm font-medium"
+                >Solde actuel</span
+              >
+              <span class="text-base-content text-3xl font-semibold"
+                >{{ account.balance }}</span
+              >
+            </div>
+          </div>
+          <div
+            class="border-base-content/20 rounded-box flex gap-4 border px-4 py-3"
+          >
+            <div class="avatar avatar-placeholder">
+              <div class="text-success bg-success/20 rounded-field size-11.5">
+                <span class="icon-[tabler--chart-bar] size-6"></span>
+              </div>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-base-content/50 text-sm font-medium"
+                >Révenus totaux</span
+              >
+              <span class="text-base-content text-3xl font-semibold"
+                >{{ account.get_income_total }}</span
+              >
+            </div>
+          </div>
+          <div
+            class="border-base-content/20 rounded-box flex gap-4 border px-4 py-3"
+          >
+            <div class="avatar avatar-placeholder">
+              <div class="text-primary bg-primary/20 rounded-field size-11.5">
+                <span class="icon-[tabler--discount-2] size-6"></span>
+              </div>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-base-content/50 text-sm font-medium"
+                >Dépenses totales</span
+              >
+              <span class="text-base-content text-3xl font-semibold"
+                >{{ account.get_expense_total }}</span
+              >
+            </div>
+          </div>
         </div>
-        <div class="stat-desc">Dépenses totales</div>
       </div>
     </div>
   </div>
